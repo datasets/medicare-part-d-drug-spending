@@ -1,0 +1,164 @@
+[
+ {
+  "@id": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data-viewer",
+  "@type": "Dataset",
+  "title": "Medicare Part D Spending by Drug : 2024-01-01",
+  "description": "The Medicare Part D by Drug dataset presents information on spending for drugs prescribed to Medicare beneficiaries enrolled in Part D by physicians and other healthcare providers. Drugs prescribed in the Medicare Part D program are drugs patients generally administer themselves. The dataset focuses on average spending per dosage unit and change in average spending per dosage unit over time. It also includes spending information for manufacturer(s) of the drugs as well as consumer-friendly information of drug uses and clinical indications. Drug spending metrics for Part D drugs are based on the gross drug cost, which represents total spending for the prescription claim, including Medicare, plan, and beneficiary payments. The Part D spending metrics do not reflect any manufacturers\u2019 rebates or other price concessions as CMS is prohibited from publicly disclosing such information.",
+  "publisher": {
+   "@type": "Organization",
+   "name": "Office of Enterprise Data and Analytics (OEDA)",
+   "subOrganizationOf": [
+    {
+     "@type": "Organization",
+     "name": "Centers for Medicare and Medicaid Services (CMS)"
+    }
+   ]
+  },
+  "contactPoint": {
+   "@type": "Kind",
+   "fn": "IPAG Data Products - OEDA",
+   "hasEmail": "mailto:IPAG_Data_Products@cms.hhs.gov"
+  },
+  "identifier": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data-viewer",
+  "accessRights": "public",
+  "sourceSite": "data.cms.gov",
+  "sourceCatalog": "https://data.cms.gov/data.json",
+  "modified": "2026-06-25",
+  "language": [
+   "en"
+  ],
+  "temporal": [
+   {
+    "@type": "PeriodOfTime",
+    "startDate": "2024-01-01",
+    "endDate": "2024-12-31"
+   }
+  ],
+  "landingPage": {
+   "@type": "Document",
+   "title": "Medicare Part D Spending by Drug",
+   "accessURL": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug"
+  },
+  "describedBy": {
+   "@type": "Distribution",
+   "title": "Medicare Part D Spending by Drug : 2024-01-01 data dictionary",
+   "downloadURL": "https://data.cms.gov/resources/medicare-part-d-spending-by-drug-data-dictionary"
+  },
+  "keyword": [
+   "Medicare",
+   "Medicare Prescription Drug",
+   "Medical Suppliers & Equipment",
+   "Drugs"
+  ],
+  "theme": [
+   "Medicare"
+  ],
+  "accrualPeriodicity": "annually",
+  "accessLevel": "public",
+  "bureauCode": [
+   "009:38"
+  ],
+  "programCode": [
+   "009:000"
+  ],
+  "references": [
+   "https://data.cms.gov/resources/medicare-part-d-spending-by-drug-methodology"
+  ],
+  "distribution": [
+   {
+    "@type": "Distribution",
+    "format": "API",
+    "accessURL": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data",
+    "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b",
+    "description": "latest",
+    "title": "Medicare Part D Spending by Drug : 2024-01-01",
+    "describedBy": {
+     "@type": "Distribution",
+     "title": "Data dictionary for Medicare Part D Spending by Drug : 2024-01-01",
+     "downloadURL": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/dictionary",
+     "mediaType": "application/json"
+    },
+    "modified": "2026-06-25",
+    "temporal": [
+     {
+      "@type": "PeriodOfTime",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31"
+     }
+    ],
+    "license": "https://www.usa.gov/government-works"
+   },
+   {
+    "@type": "Distribution",
+    "downloadURL": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+    "mediaType": "text/csv",
+    "format": "CSV",
+    "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/da5ff50b-e5da-42de-b68b-6cfac1f64f35",
+    "title": "Medicare Part D Spending by Drug : 2024-01-01",
+    "describedBy": {
+     "@type": "Distribution",
+     "title": "Data dictionary for Medicare Part D Spending by Drug : 2024-01-01",
+     "downloadURL": "https://data.cms.gov/data-api/v1/dataset/da5ff50b-e5da-42de-b68b-6cfac1f64f35/dictionary",
+     "mediaType": "application/json"
+    },
+    "modified": "2026-06-25",
+    "temporal": [
+     {
+      "@type": "PeriodOfTime",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31"
+     }
+    ],
+    "license": "https://www.usa.gov/government-works"
+   },
+   {
+    "@type": "Distribution",
+    "format": "API",
+    "accessURL": "https://data.cms.gov/data-api/v1/dataset/da5ff50b-e5da-42de-b68b-6cfac1f64f35/data",
+    "resourcesAPI": "https://data.cms.gov/data-api/v1/dataset-resources/da5ff50b-e5da-42de-b68b-6cfac1f64f35",
+    "title": "Medicare Part D Spending by Drug : 2024-01-01",
+    "describedBy": {
+     "@type": "Distribution",
+     "title": "Data dictionary for Medicare Part D Spending by Drug : 2024-01-01",
+     "downloadURL": "https://data.cms.gov/data-api/v1/dataset/da5ff50b-e5da-42de-b68b-6cfac1f64f35/dictionary",
+     "mediaType": "application/json"
+    },
+    "modified": "2026-06-25",
+    "temporal": [
+     {
+      "@type": "PeriodOfTime",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31"
+     }
+    ],
+    "license": "https://www.usa.gov/government-works"
+   }
+  ],
+  "inSeries": [
+   {
+    "@id": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data",
+    "@type": "DatasetSeries",
+    "title": "Medicare Part D Spending by Drug",
+    "description": "The Medicare Part D by Drug dataset presents information on spending for drugs prescribed to Medicare beneficiaries enrolled in Part D by physicians and other healthcare providers. Drugs prescribed in the Medicare Part D program are drugs patients generally administer themselves. The dataset focuses on average spending per dosage unit and change in average spending per dosage unit over time. It also includes spending information for manufacturer(s) of the drugs as well as consumer-friendly information of drug uses and clinical indications. Drug spending metrics for Part D drugs are based on the gross drug cost, which represents total spending for the prescription claim, including Medicare, plan, and beneficiary payments. The Part D spending metrics do not reflect any manufacturers\u2019 rebates or other price concessions as CMS is prohibited from publicly disclosing such information.",
+    "publisher": {
+     "@type": "Organization",
+     "name": "Office of Enterprise Data and Analytics (OEDA)",
+     "subOrganizationOf": [
+      {
+       "@type": "Organization",
+       "name": "Centers for Medicare and Medicaid Services (CMS)"
+      }
+     ]
+    },
+    "contactPoint": [
+     {
+      "@type": "Kind",
+      "fn": "IPAG Data Products - OEDA",
+      "hasEmail": "mailto:IPAG_Data_Products@cms.hhs.gov"
+     }
+    ],
+    "identifier": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data"
+   }
+  ]
+ }
+]

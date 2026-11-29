@@ -1,0 +1,50 @@
+{
+  "retrieved": "2026-11-29T09:04:34.629Z",
+  "latestYear": 2024,
+  "release": "Medicare Part D Spending by Drug 2024",
+  "csvUrl": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+  "files": [
+    {
+      "file": "cms-dataset-resources.json",
+      "url": "https://data.cms.gov/data-api/v1/dataset-resources/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b",
+      "bytes": 1121,
+      "sha256": "906f281d06ff6cdadf42c6aae4ec5dc10a952605ebfb43030fd1fb7c87a6c383",
+      "lastModified": "Sun, 29 Nov 2026 09:03:46 GMT"
+    },
+    {
+      "file": "medicare-part-d-spending-by-drug.csv",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+      "bytes": 5326806,
+      "sha256": "5dcc9d7bd7d7f88d9f6b24485c06d961ed6d70f9aa6deffa50dd47a6854c2a55",
+      "lastModified": "Tue, 09 Jun 2026 15:14:23 GMT"
+    },
+    {
+      "file": "cms-data-dictionary.json",
+      "url": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/dictionary",
+      "bytes": 10217,
+      "sha256": "e6e41a3fec6b5dd1981b56472b04ec5b0961f87fd1d0371898178837466fd2c2",
+      "lastModified": "Sun, 29 Nov 2026 09:04:28 GMT"
+    },
+    {
+      "file": "cms-data-dictionary.pdf",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/Medicare%20Part%20D%20Spending%20by%20Drug%20Data%20Dictionary%2020260603_508.pdf",
+      "bytes": 298226,
+      "sha256": "d34b0147f259cde20e3d83e8d07c61320d1e4feb0acc17c36f6a63c28f4a0f6a",
+      "lastModified": "Tue, 09 Jun 2026 15:08:14 GMT"
+    },
+    {
+      "file": "cms-methodology.pdf",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/d7e0a571-9d08-40ec-8278-1b2300f59424/DSD_PTD_RY26_20260603_Methodology_WDDSE_508.pdf",
+      "bytes": 191996,
+      "sha256": "1c85179d15c7012a66ecef55e03fec43397d88044fec35358cf11f81be3c2db3",
+      "lastModified": "Thu, 25 Jun 2026 12:49:19 GMT"
+    },
+    {
+      "file": "usa-gov-government-copyright.html",
+      "url": "https://www.usa.gov/government-copyright",
+      "bytes": 40560,
+      "sha256": "403641f7256f0a9b93e6818b8e189a294d1518a50b5b29e32dbeb024be002c5a",
+      "lastModified": "Thu, 26 Nov 2026 02:43:38 GMT"
+    }
+  ]
+}

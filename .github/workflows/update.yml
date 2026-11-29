@@ -1,0 +1,38 @@
+# Fetches CMS's "Medicare Part D Spending by Drug" release and rebuilds
+# data/drug-spending.csv. CMS publishes once a year (the 2024 release came out
+# in June 2026); this checks monthly and commits only when the data changed.
+# The build fails, and nothing is committed, if the source breaks its checks
+# (e.g. manufacturer rows no longer add up to the Overall row).
+name: update
+on:
+  schedule:
+    - cron: "23 6 9 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch CMS files
+        run: node scripts/fetch.mjs
+      - name: Build CSV
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "CMS data unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update Medicare Part D spending by drug from CMS ($(node -p 'require("./archive/sources.json").release'))"
+          git push
