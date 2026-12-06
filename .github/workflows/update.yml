@@ -25,6 +25,7 @@ jobs:
         run: node scripts/fetch.mjs
       - name: Build CSV
         run: node scripts/build.mjs
+      - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit if the data changed
         run: |
           if git diff --quiet -- data/; then
