@@ -1,7 +1,7 @@
 {
   "name": "medicare-part-d-drug-spending",
-  "title": "Medicare Part D Drug Spending by Drug and Manufacturer (CMS), 2020-2024",
-  "description": "Gross spending, dosage units, claims and beneficiaries for drugs included in CMS's 2024 Medicare Part D release, retaining years with reported spending, by brand name, generic name and manufacturer, for each benefit year in CMS's current five-year release (2020-2024), with CMS's claim-weighted average spending per dosage unit, average spending per claim and per beneficiary, and outlier flags. Spending is the gross drug cost (ingredient cost, dispensing fees, sales tax and vaccine administration fees, paid by plans and beneficiaries) before manufacturer rebates and other price concessions, which CMS is prohibited from disclosing: it is not the net cost to Medicare. One tidy table in long format; CMS's 'Overall' row for each drug (all manufacturers combined) is kept and flagged. Source: Centers for Medicare & Medicaid Services (CMS), Medicare Part D Spending by Drug, data.cms.gov. Updated annually. The spending-only filter omits 237 Overall drug-year records that contain beneficiary counts but no spending; those counts remain available in the archived source. Blank spending must not be interpreted as zero spending or fewer than 11 beneficiaries.",
+  "title": "Medicare Part D Drug Spending by Drug, 2020–2024 (CMS)",
+  "description": "CMS Medicare Part D gross drug spending, claims, dosage units and beneficiaries by drug, manufacturer and year, 2020–2024. Spending is before manufacturer rebates, not Medicare’s net cost. Only drug-years with reported spending are included; blanks are not zero.",
   "status": "monitored",
   "licenses": [
     {

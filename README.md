@@ -1,3 +1,7 @@
+CMS Medicare Part D gross drug spending, claims, dosage units and beneficiaries by drug, manufacturer and year, 2020–2024. Spending is before manufacturer rebates, not Medicare’s net cost. Only drug-years with reported spending are included; blanks are not zero.
+
+## Coverage and sources
+
 What Medicare's prescription drug program (Part D) spends on each drug, year by year, from the Centers for Medicare & Medicaid Services (CMS) "Medicare Part D Spending by Drug" release: total gross spending, dosage units, prescription fills (claims) and beneficiaries for 3,625 drugs by brand name, generic name and manufacturer, 2020 to 2024, with CMS's average spending per dosage unit, per claim and per beneficiary. Spending here is **gross, before manufacturer rebates**: CMS is prohibited from publishing rebates, so these figures are not what Medicare finally pays.
 
 ## What stands out
