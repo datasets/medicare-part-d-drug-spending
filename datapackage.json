@@ -40,76 +40,46 @@
             "filter": "datum.rank <= 8"
           }
         ],
-        "layer": [
-          {
-            "mark": {
-              "type": "bar",
-              "color": "#111827"
-            },
-            "encoding": {
-              "x": {
-                "field": "billions",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Gross spending in 2024, $ billion"
-                }
-              },
-              "tooltip": [
-                {
-                  "field": "brand_name",
-                  "type": "nominal",
-                  "title": "Drug"
-                },
-                {
-                  "field": "generic_name",
-                  "type": "nominal",
-                  "title": "Generic name"
-                },
-                {
-                  "field": "billions",
-                  "type": "quantitative",
-                  "format": ".1f",
-                  "title": "$ billion"
-                },
-                {
-                  "field": "total_beneficiaries",
-                  "type": "quantitative",
-                  "format": ",",
-                  "title": "People using it"
-                }
-              ]
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "billions",
+            "type": "quantitative",
+            "axis": {
+              "title": "Gross spending in 2024, $ billion"
             }
           },
-          {
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 4,
-              "fontSize": 11,
-              "color": "#555"
+          "tooltip": [
+            {
+              "field": "brand_name",
+              "type": "nominal",
+              "title": "Drug"
             },
-            "encoding": {
-              "x": {
-                "field": "billions",
-                "type": "quantitative"
-              },
-              "text": {
-                "field": "billions",
-                "type": "quantitative",
-                "format": "$.1f"
-              }
+            {
+              "field": "generic_name",
+              "type": "nominal",
+              "title": "Generic name"
+            },
+            {
+              "field": "billions",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "$ billion"
+            },
+            {
+              "field": "total_beneficiaries",
+              "type": "quantitative",
+              "format": ",",
+              "title": "People using it"
             }
-          }
-        ],
-        "encoding": {
+          ],
           "y": {
             "field": "brand_name",
             "type": "nominal",
-            "sort": {
-              "field": "rank",
-              "op": "min",
-              "order": "ascending"
-            },
+            "sort": "-x",
             "axis": {
               "title": null
             }
