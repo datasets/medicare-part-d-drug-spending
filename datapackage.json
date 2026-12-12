@@ -1,7 +1,128 @@
 {
   "name": "medicare-part-d-drug-spending",
-  "title": "Medicare Part D Drug Spending by Drug, 2020–2024 (CMS)",
-  "description": "CMS Medicare Part D gross drug spending, claims, dosage units and beneficiaries by drug, manufacturer and year, 2020–2024. Spending is before manufacturer rebates, not Medicare’s net cost. Only drug-years with reported spending are included; blanks are not zero.",
+  "title": "Medicare Drug Spending by Drug",
+  "description": "Medicare spent $13 billion on Ozempic in 2024, almost nine times as much as in 2020; only the blood thinner Eliquis, at $21 billion, cost more. What Medicare's prescription drug plan (Part D) spends on each of about 3,600 drugs, 2020 to 2024, before manufacturer rebates.",
+  "views": [
+    {
+      "name": "top-drugs-2024",
+      "title": "Ozempic is now Medicare's second-costliest drug, behind only Eliquis",
+      "description": "The eight drugs with the highest Medicare Part D spending in 2024, in billions of dollars, before manufacturer rebates.",
+      "resources": [
+        "drug-spending"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "(datum.is_overall === true || datum.is_overall === 'true') && datum.year == 2024"
+          },
+          {
+            "calculate": "toNumber(datum.total_spending_usd) / 1e9",
+            "as": "billions"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "billions",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 8"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "brand_name",
+                "type": "nominal",
+                "sort": {
+                  "field": "billions",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null
+                }
+              },
+              "x": {
+                "field": "billions",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Gross spending in 2024, $ billion"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "brand_name",
+                  "type": "nominal",
+                  "title": "Drug"
+                },
+                {
+                  "field": "generic_name",
+                  "type": "nominal",
+                  "title": "Generic name"
+                },
+                {
+                  "field": "billions",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "$ billion"
+                },
+                {
+                  "field": "total_beneficiaries",
+                  "type": "quantitative",
+                  "format": ",",
+                  "title": "People using it"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "y": {
+                "field": "brand_name",
+                "type": "nominal",
+                "sort": {
+                  "field": "billions",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "billions",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "billions",
+                "type": "quantitative",
+                "format": "$.1f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
   "status": "monitored",
   "licenses": [
     {

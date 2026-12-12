@@ -1,4 +1,4 @@
-CMS Medicare Part D gross drug spending, claims, dosage units and beneficiaries by drug, manufacturer and year, 2020–2024. Spending is before manufacturer rebates, not Medicare’s net cost. Only drug-years with reported spending are included; blanks are not zero.
+Medicare spent $13 billion on Ozempic in 2024, almost nine times as much as in 2020; only the blood thinner Eliquis, at $21 billion, cost more. What Medicare's prescription drug plan (Part D) spends on each of about 3,600 drugs, 2020 to 2024, before manufacturer rebates.
 
 ## Coverage and sources
 
