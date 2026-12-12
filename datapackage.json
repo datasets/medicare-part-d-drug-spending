@@ -47,17 +47,6 @@
               "color": "#111827"
             },
             "encoding": {
-              "y": {
-                "field": "brand_name",
-                "type": "nominal",
-                "sort": {
-                  "field": "billions",
-                  "order": "descending"
-                },
-                "axis": {
-                  "title": null
-                }
-              },
               "x": {
                 "field": "billions",
                 "type": "quantitative",
@@ -100,14 +89,6 @@
               "color": "#555"
             },
             "encoding": {
-              "y": {
-                "field": "brand_name",
-                "type": "nominal",
-                "sort": {
-                  "field": "billions",
-                  "order": "descending"
-                }
-              },
               "x": {
                 "field": "billions",
                 "type": "quantitative"
@@ -119,7 +100,21 @@
               }
             }
           }
-        ]
+        ],
+        "encoding": {
+          "y": {
+            "field": "brand_name",
+            "type": "nominal",
+            "sort": {
+              "field": "rank",
+              "op": "min",
+              "order": "ascending"
+            },
+            "axis": {
+              "title": null
+            }
+          }
+        }
       }
     }
   ],
