@@ -8,6 +8,10 @@ What Medicare's prescription drug program (Part D) spends on each drug, year by 
 
 Ozempic (semaglutide) went from 20th to 2nd among Part D drugs with reported spending in this release, by gross spending, in four years: $1.46 billion in 2020, $12.97 billion in 2024, 8.9 times as much, as the number of beneficiaries using it rose from about 270,000 to 1.95 million. Only Eliquis (apixaban), the top drug in each year from 2020 through 2024 among drugs with reported spending in this release, cost more in 2024: $20.77 billion. All figures are gross spending before manufacturer rebates, which CMS does not disclose.
 
+## Stories from this data
+
+- [Is Ozempic really getting 71% cheaper?](https://datahub.io/blog/medicare-drug-bill): The US government says Medicare's new price for a month of Ozempic, $274 from 1 January 2027, is 71% off.
+
 ## Data
 
 `data/drug-spending.csv`: one row per drug (brand name and generic name), manufacturer and year, for every year in which CMS reports spending (61,405 rows: 10,303 for 2020 rising to 14,536 for 2024). The spending-only filter omits 237 Overall drug-year records that contain beneficiary counts but no spending; those counts remain available in the archived source. Blank spending must not be interpreted as zero spending or fewer than 11 beneficiaries.
