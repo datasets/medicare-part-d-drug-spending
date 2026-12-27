@@ -4,6 +4,224 @@
   "description": "Medicare spent $13 billion on Ozempic in 2024, almost nine times as much as in 2020; only the blood thinner Eliquis, at $21 billion, cost more. What Medicare's prescription drug plan (Part D) spends on each of about 3,600 drugs, 2020 to 2024, before manufacturer rebates.",
   "views": [
     {
+      "name": "ozempic-rise",
+      "title": "Medicare's Ozempic bill went from $1.5 billion to $13 billion in four years",
+      "description": "What Medicare Part D spent each year on Ozempic and three other costly drugs, before manufacturer rebates. In 2024 only the blood thinner Eliquis cost more than Ozempic.",
+      "resources": [
+        "drug-spending"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "(datum.is_overall === true || datum.is_overall === 'true') && indexof(['Eliquis', 'Ozempic', 'Jardiance', 'Mounjaro'], datum.brand_name) >= 0"
+          },
+          {
+            "filter": "isValid(datum.total_spending_usd) && datum.total_spending_usd !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.total_spending_usd) / 1e9",
+            "as": "billions"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    2020,
+                    2025.1
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "values": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "format": "d",
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "billions",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ],
+                  "labelExpr": "'$' + datum.value + (datum.value == 20 ? ' billion' : 'bn')",
+                  "domain": false,
+                  "ticks": false
+                }
+              },
+              "detail": {
+                "field": "brand_name"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.brand_name == 'Ozempic'",
+                  "value": "#f97316"
+                },
+                "value": "#9ca3af"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.brand_name == 'Ozempic'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 4,
+              "color": "#f97316"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    2020,
+                    2025.1
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "values": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "format": "d",
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "billions",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ],
+                  "labelExpr": "'$' + datum.value + (datum.value == 20 ? ' billion' : 'bn')",
+                  "domain": false,
+                  "ticks": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2024"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    2020,
+                    2025.1
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "values": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "format": "d",
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "billions",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ],
+                  "labelExpr": "'$' + datum.value + (datum.value == 20 ? ' billion' : 'bn')",
+                  "domain": false,
+                  "ticks": false
+                }
+              },
+              "text": {
+                "field": "brand_name"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.brand_name == 'Ozempic'",
+                  "value": "#c2410c"
+                },
+                "value": "#6b7280"
+              }
+            }
+          }
+        ],
+        "config": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "view": {
+            "stroke": null
+          }
+        }
+      }
+    },
+    {
       "name": "top-drugs-2024",
       "title": "Ozempic is now Medicare's second-costliest drug, behind only Eliquis",
       "description": "The eight drugs with the highest Medicare Part D spending in 2024, in billions of dollars, before manufacturer rebates.",
@@ -110,7 +328,11 @@
       "path": "https://data.cms.gov/resources/medicare-part-d-spending-by-drug-methodology"
     }
   ],
-  "upkeep": { "mode": "living", "refresh": "annual", "workflow": ".github/workflows/update.yml" },
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
   "resources": [
     {
       "path": "data/drug-spending.csv",
@@ -120,23 +342,94 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "year", "type": "integer", "description": "Benefit (calendar) year." },
-          { "name": "brand_name", "type": "string", "description": "Brand name of the drug as CMS publishes it (generic drugs carry their generic name here). A trailing '*' means the average spending per dosage unit combines several routes of administration (e.g. intravenous and subcutaneous) with different unit prices; see multiple_routes." },
-          { "name": "generic_name", "type": "string", "description": "Generic name (active ingredient), as CMS publishes it." },
-          { "name": "manufacturer", "type": "string", "description": "Manufacturer name as CMS publishes it, or 'Overall' for CMS's row combining all manufacturers of this brand name and generic name." },
-          { "name": "is_overall", "type": "boolean", "description": "true for CMS's 'Overall' row (all manufacturers combined). Sum or rank only these rows to avoid double counting; Manufacturer spending, claims and dosage units sum to the Overall figures within source rounding; beneficiary counts and averages are not additive." },
-          { "name": "manufacturer_count", "type": "integer", "description": "Number of manufacturers of this drug in the release (CMS Tot_Mftr), on Overall rows only; empty on manufacturer rows." },
-          { "name": "multiple_routes", "type": "boolean", "description": "true when brand_name ends in '*' (CMS: average spending per dosage unit reflects multiple routes of administration)." },
-          { "name": "total_spending_usd", "type": "number", "description": "Total gross Part D drug spending in the year, US dollars (CMS Tot_Spndng): gross drug cost including ingredient cost, dispensing fees, sales tax and vaccine administration fees, paid by Part D plans and beneficiaries. Before manufacturer rebates and other price concessions; not the net cost." },
-          { "name": "total_dosage_units", "type": "number", "description": "Dosage units dispensed in the year (tablets, grams, millilitres or other units, the lowest dispensable amount) (CMS Tot_Dsg_Unts). Units differ between drugs, so do not add across drugs." },
-          { "name": "total_claims", "type": "integer", "description": "Prescription fills, original and refills (CMS Tot_Clms). CMS applies its fewer-than-11-claims exclusion and earlier-year redaction rules at the brand-name/generic-name/manufacturer level." },
-          { "name": "total_beneficiaries", "type": "integer", "description": "Number of Part D beneficiaries who used the drug in the year (CMS Tot_Benes). Empty where CMS left it blank: in this release no published count is below 11, consistent with suppression of small counts. The suppression explanation is our inference. Beneficiaries can use several drugs, so do not add across drugs." },
-          { "name": "avg_spending_per_dosage_unit_weighted_usd", "type": "number", "description": "CMS's claim-weighted average spending per dosage unit, US dollars (Avg_Spnd_Per_Dsg_Unt_Wghtd): spending per unit at each strength, form, route and manufacturer, weighted by claims. Not generally equal to total_spending_usd / total_dosage_units." },
-          { "name": "avg_spending_per_claim_usd", "type": "number", "description": "Total spending divided by total claims, US dollars (CMS Avg_Spnd_Per_Clm)." },
-          { "name": "avg_spending_per_beneficiary_usd", "type": "number", "description": "Total spending divided by the number of beneficiaries, US dollars (CMS Avg_Spnd_Per_Bene). Empty where CMS leaves total_beneficiaries blank." },
-          { "name": "outlier_flag", "type": "integer", "constraints": { "enum": [0, 1] }, "description": "CMS outlier flag: 1 when the drug's average spending per dosage unit is substantially affected by outlier records (likely wrong dosage unit values) in the year; use that value with caution. Empty where CMS left it blank (a few Overall rows with 11 claims)." }
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Benefit (calendar) year."
+          },
+          {
+            "name": "brand_name",
+            "type": "string",
+            "description": "Brand name of the drug as CMS publishes it (generic drugs carry their generic name here). A trailing '*' means the average spending per dosage unit combines several routes of administration (e.g. intravenous and subcutaneous) with different unit prices; see multiple_routes."
+          },
+          {
+            "name": "generic_name",
+            "type": "string",
+            "description": "Generic name (active ingredient), as CMS publishes it."
+          },
+          {
+            "name": "manufacturer",
+            "type": "string",
+            "description": "Manufacturer name as CMS publishes it, or 'Overall' for CMS's row combining all manufacturers of this brand name and generic name."
+          },
+          {
+            "name": "is_overall",
+            "type": "boolean",
+            "description": "true for CMS's 'Overall' row (all manufacturers combined). Sum or rank only these rows to avoid double counting; Manufacturer spending, claims and dosage units sum to the Overall figures within source rounding; beneficiary counts and averages are not additive."
+          },
+          {
+            "name": "manufacturer_count",
+            "type": "integer",
+            "description": "Number of manufacturers of this drug in the release (CMS Tot_Mftr), on Overall rows only; empty on manufacturer rows."
+          },
+          {
+            "name": "multiple_routes",
+            "type": "boolean",
+            "description": "true when brand_name ends in '*' (CMS: average spending per dosage unit reflects multiple routes of administration)."
+          },
+          {
+            "name": "total_spending_usd",
+            "type": "number",
+            "description": "Total gross Part D drug spending in the year, US dollars (CMS Tot_Spndng): gross drug cost including ingredient cost, dispensing fees, sales tax and vaccine administration fees, paid by Part D plans and beneficiaries. Before manufacturer rebates and other price concessions; not the net cost."
+          },
+          {
+            "name": "total_dosage_units",
+            "type": "number",
+            "description": "Dosage units dispensed in the year (tablets, grams, millilitres or other units, the lowest dispensable amount) (CMS Tot_Dsg_Unts). Units differ between drugs, so do not add across drugs."
+          },
+          {
+            "name": "total_claims",
+            "type": "integer",
+            "description": "Prescription fills, original and refills (CMS Tot_Clms). CMS applies its fewer-than-11-claims exclusion and earlier-year redaction rules at the brand-name/generic-name/manufacturer level."
+          },
+          {
+            "name": "total_beneficiaries",
+            "type": "integer",
+            "description": "Number of Part D beneficiaries who used the drug in the year (CMS Tot_Benes). Empty where CMS left it blank: in this release no published count is below 11, consistent with suppression of small counts. The suppression explanation is our inference. Beneficiaries can use several drugs, so do not add across drugs."
+          },
+          {
+            "name": "avg_spending_per_dosage_unit_weighted_usd",
+            "type": "number",
+            "description": "CMS's claim-weighted average spending per dosage unit, US dollars (Avg_Spnd_Per_Dsg_Unt_Wghtd): spending per unit at each strength, form, route and manufacturer, weighted by claims. Not generally equal to total_spending_usd / total_dosage_units."
+          },
+          {
+            "name": "avg_spending_per_claim_usd",
+            "type": "number",
+            "description": "Total spending divided by total claims, US dollars (CMS Avg_Spnd_Per_Clm)."
+          },
+          {
+            "name": "avg_spending_per_beneficiary_usd",
+            "type": "number",
+            "description": "Total spending divided by the number of beneficiaries, US dollars (CMS Avg_Spnd_Per_Bene). Empty where CMS leaves total_beneficiaries blank."
+          },
+          {
+            "name": "outlier_flag",
+            "type": "integer",
+            "constraints": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "description": "CMS outlier flag: 1 when the drug's average spending per dosage unit is substantially affected by outlier records (likely wrong dosage unit values) in the year; use that value with caution. Empty where CMS left it blank (a few Overall rows with 11 claims)."
+          }
         ],
-        "primaryKey": ["year", "brand_name", "generic_name", "manufacturer"]
+        "primaryKey": [
+          "year",
+          "brand_name",
+          "generic_name",
+          "manufacturer"
+        ]
       }
     }
   ]
