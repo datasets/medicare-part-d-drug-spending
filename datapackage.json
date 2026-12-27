@@ -26,7 +26,7 @@
             "as": "billions"
           },
           {
-            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "calculate": "isDate(datum.year) ? utcyear(+datum.year + 50000000) : toNumber(datum.year)",
             "as": "yr"
           }
         ],
