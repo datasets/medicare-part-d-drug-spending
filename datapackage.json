@@ -43,7 +43,7 @@
                 "scale": {
                   "domain": [
                     2020,
-                    2025.1
+                    2026.1
                   ],
                   "nice": false
                 },
@@ -107,7 +107,7 @@
                 "scale": {
                   "domain": [
                     2020,
-                    2025.1
+                    2026.1
                   ],
                   "nice": false
                 },
@@ -163,7 +163,7 @@
                 "scale": {
                   "domain": [
                     2020,
-                    2025.1
+                    2026.1
                   ],
                   "nice": false
                 },
@@ -217,90 +217,6 @@
           },
           "view": {
             "stroke": null
-          }
-        }
-      }
-    },
-    {
-      "name": "top-drugs-2024",
-      "title": "Ozempic is now Medicare's second-costliest drug, behind only Eliquis",
-      "description": "The eight drugs with the highest Medicare Part D spending in 2024, in billions of dollars, before manufacturer rebates.",
-      "resources": [
-        "drug-spending"
-      ],
-      "specType": "vega-lite",
-      "spec": {
-        "width": "container",
-        "height": 300,
-        "transform": [
-          {
-            "filter": "(datum.is_overall === true || datum.is_overall === 'true') && datum.year == 2024"
-          },
-          {
-            "calculate": "toNumber(datum.total_spending_usd) / 1e9",
-            "as": "billions"
-          },
-          {
-            "window": [
-              {
-                "op": "row_number",
-                "as": "rank"
-              }
-            ],
-            "sort": [
-              {
-                "field": "billions",
-                "order": "descending"
-              }
-            ]
-          },
-          {
-            "filter": "datum.rank <= 8"
-          }
-        ],
-        "mark": {
-          "type": "bar",
-          "color": "#111827"
-        },
-        "encoding": {
-          "x": {
-            "field": "billions",
-            "type": "quantitative",
-            "axis": {
-              "title": "Gross spending in 2024, $ billion"
-            }
-          },
-          "tooltip": [
-            {
-              "field": "brand_name",
-              "type": "nominal",
-              "title": "Drug"
-            },
-            {
-              "field": "generic_name",
-              "type": "nominal",
-              "title": "Generic name"
-            },
-            {
-              "field": "billions",
-              "type": "quantitative",
-              "format": ".1f",
-              "title": "$ billion"
-            },
-            {
-              "field": "total_beneficiaries",
-              "type": "quantitative",
-              "format": ",",
-              "title": "People using it"
-            }
-          ],
-          "y": {
-            "field": "brand_name",
-            "type": "nominal",
-            "sort": "-x",
-            "axis": {
-              "title": null
-            }
           }
         }
       }
